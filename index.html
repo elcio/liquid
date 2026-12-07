@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIQUID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="score you"><span>VOCÊ</span><div class="pips" id="pipsYou"></div></div>
+  <div>
+    <h1>LIQUID</h1>
+    <div class="round" id="round">ROUND 1 · NÍVEL 0</div>
+  </div>
+  <div class="score cpu"><span id="cpuScoreName">CPU</span><div class="pips" id="pipsCpu"></div></div>
+</header>
+
+<main>
+  <section class="side you" id="sideYou">
+    <div class="name">VOCÊ</div>
+    <div class="vessels">
+      <div class="vessel">
+        <div>
+          <div class="bottle-neck" style="margin-inline:auto"></div>
+          <div class="glass bottle"><div class="liquid" id="youBottle"></div></div>
+        </div>
+        <div class="ml" id="youBottleMl">1000 ml</div>
+        <div class="cap">GARRAFA</div>
+      </div>
+      <div class="vessel">
+        <div class="glass cup"><div class="liquid" id="youCup"></div></div>
+        <div class="ml" id="youCupMl">0 ml</div>
+        <div class="cap">COPO · 300</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="side cpu">
+    <div class="name" id="cpuName">CPU</div>
+    <div class="vessels">
+      <div class="vessel">
+        <div>
+          <div class="bottle-neck" style="margin-inline:auto"></div>
+          <div class="glass bottle"><div class="liquid" id="cpuBottle"></div></div>
+        </div>
+        <div class="ml" id="cpuBottleMl">1000 ml</div>
+        <div class="cap">GARRAFA</div>
+      </div>
+      <div class="vessel">
+        <div class="glass cup"><div class="liquid" id="cpuCup"></div></div>
+        <div class="ml" id="cpuCupMl">0 ml</div>
+        <div class="cap">COPO · 300</div>
+      </div>
+    </div>
+    <div class="barrier" id="barrier">
+      <div class="q">?</div>
+      <b id="barrierInfo">CPU · GARRAFA 1000 ml</b>
+      <small>BARREIRA ATIVA</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="verdict" id="verdict"></div>
+  <div class="controls">
+    <input type="range" id="slider" min="0" max="300" step="1" value="0" aria-label="Quantidade no copo (ml)">
+    <label class="amount"><input type="number" id="amount" autocomplete="off" min="0" max="300" step="1" value="0" inputmode="numeric" aria-label="Quantidade no copo (ml)"> ml</label>
+    <button id="action">ENVIAR</button>
+  </div>
+</footer>
+
+<button class="mute" id="mute">SOM: ON</button>
+<nav class="levels" id="levels" aria-label="Nível de dificuldade"><span>NÍVEL</span></nav>
+
+<div class="overlay" id="overlay">
+  <h2 id="endTitle"></h2>
+  <p id="endText"></p>
+  <div class="controls">
+    <button id="nextLevel" hidden>PRÓXIMO NÍVEL</button>
+    <button id="again">JOGAR DE NOVO</button>
+  </div>
+</div>
+
+<script src="values.js"></script>
+<script src="ai.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
